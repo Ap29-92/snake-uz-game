@@ -9,7 +9,8 @@
   * { box-sizing: border-box; }
   body { margin:0; min-height:100vh; background:var(--navy); color:#fff; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
          display:flex; flex-direction:column; align-items:center; gap:12px; padding:14px; touch-action:manipulation; }
-  header { display:flex; align-items:center; gap:14px; width:100%; max-width:480px; }
+  header { display:flex; align-items:center; gap:14px; width:100%; max-width:480px; padding:14px; border-radius:12px; background:var(--navy) url(img/hero_game.jpg) center/cover no-repeat; border:1px solid rgba(255,255,255,.12); }
+  header h1 { text-shadow:0 1px 8px rgba(0,0,0,.7); }
   /* ЛОГОТИП: покладіть офіційний файл поруч з index.html під назвою logo.png (або logo.svg) */
   #logo { height:48px; max-width:180px; object-fit:contain; background:#fff; padding:4px 8px; border-radius:8px; }
   #logoFallback { display:none; font-weight:800; letter-spacing:.08em; color:var(--yellow); border:2px solid var(--yellow); padding:6px 10px; border-radius:6px; font-size:14px; }
@@ -88,6 +89,7 @@
   <button class="u" data-d="up">▲</button><button class="l" data-d="left">◀</button>
   <button class="d" data-d="down">▼</button><button class="r" data-d="right">▶</button>
 </div>
+<small style="opacity:.6;font-size:11px">Фото: Vladimir Korolev, <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Rotem_HRCS2.JPG" style="color:#fff">Hyundai Rotem HRCS2</a> (CC BY-SA 3.0), Wikimedia Commons. Змінено.</small>
 <small><a href="index.html" style="color:#ffc20e">← На головну</a><br>Гра створена на основі ідеї JavaScript-Snake (P. Gillespie, MIT).</small>
 
 <script>

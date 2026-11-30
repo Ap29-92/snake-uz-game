@@ -8,10 +8,15 @@
   :root { --navy:#0b2a55; --navy2:#12386f; --yellow:#ffc20e; }
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; background:var(--navy); color:#fff; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-         display:flex; flex-direction:column; align-items:center; padding:20px 16px 40px; }
-  .logo { background:#fff; border-radius:10px; padding:5px 10px; height:56px; align-self:flex-start; }
-  main { width:100%; max-width:720px; }
-  h1 { font-size:clamp(24px,4.5vw,34px); line-height:1.25; margin:18px 0 6px; }
+         display:flex; flex-direction:column; align-items:center; padding:0 0 40px; }
+  .hero { position:relative; width:100%; min-height:300px; background:var(--navy) url(img/hero_history.jpg) center/cover no-repeat; display:flex; flex-direction:column; justify-content:space-between; padding:20px 20px 40px; }
+  .hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:80px; background:linear-gradient(to bottom, rgba(11,42,85,0), var(--navy)); }
+  .logo { background:#fff; border-radius:10px; padding:5px 10px; height:56px; align-self:flex-start; position:relative; z-index:1; }
+  .hero-t { position:relative; z-index:1; max-width:720px; width:100%; margin:0 auto; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+  main { width:100%; max-width:720px; padding:0 16px; }
+  h1 { font-size:clamp(24px,4.5vw,36px); line-height:1.2; margin:0; }
+  .credit { max-width:720px; padding:24px 16px 0; font-size:12px; opacity:.6; text-align:center; line-height:1.5; }
+  .credit a { color:#fff; }
   .lead { opacity:.85; margin:0 0 22px; line-height:1.55; }
   .timeline { border-left:3px solid var(--yellow); margin:0 0 24px 8px; padding-left:20px; }
   .ev { position:relative; margin:0 0 22px; line-height:1.55; }
@@ -26,9 +31,11 @@
 </style>
 </head>
 <body>
-  <img class="logo" src="logo.png" alt="Укрзалізниця">
+  <header class="hero">
+    <img class="logo" src="logo.png" alt="Укрзалізниця">
+    <div class="hero-t"><h1>Як з’явився Міжнародний день захисту інформації</h1></div>
+  </header>
   <main>
-    <h1>Як з’явився Міжнародний день захисту інформації</h1>
     <p class="lead">Свято відзначають <b>30 листопада</b>. Його ще називають Міжнародним днем комп’ютерної безпеки (Computer Security Day). Усе почалося з однієї осінньої ночі 1988 року.</p>
 
     <div class="timeline">
@@ -51,5 +58,6 @@
       <a class="btn ghost" href="index.html">← На головну</a>
     </div>
   </main>
+  <div class="credit">Фото: Maksym Kozlenko, <a href="https://commons.wikimedia.org/wiki/File:2019-07-10_Intercity%2B_train_Przemy%C5%9Bl-Kyiv_at_train_station_Przemy%C5%9Bl_1.jpg">Intercity+ Przemyśl–Kyiv</a> (CC BY-SA 4.0), Wikimedia Commons. Змінено: затемнення, графічні елементи.</div>
 </body>
 </html>

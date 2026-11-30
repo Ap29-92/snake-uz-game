@@ -7,28 +7,36 @@
 <style>
   :root { --navy:#0b2a55; --navy2:#12386f; --yellow:#ffc20e; }
   * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; background:radial-gradient(1200px 600px at 50% -10%, #1a4a93 0%, var(--navy) 60%); color:#fff;
-         font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; display:flex; flex-direction:column; align-items:center; padding:20px 16px 36px; }
-  .logo { background:#fff; border-radius:10px; padding:5px 10px; height:56px; align-self:flex-start; max-width:1000px; }
-  main { width:100%; max-width:720px; text-align:center; margin:auto 0; padding:8px 0; }
-  .date { color:var(--yellow); font-weight:700; letter-spacing:.12em; font-size:14px; text-transform:uppercase; }
-  h1 { font-size:clamp(26px,5vw,40px); line-height:1.2; margin:10px 0 22px; }
-  .card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:16px; padding:22px 24px; text-align:left; line-height:1.6; font-size:17px; }
+  body { margin:0; min-height:100vh; background:var(--navy); color:#fff; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .hero { position:relative; min-height:380px; background:var(--navy) url(img/hero.jpg) center/cover no-repeat; display:flex; flex-direction:column; justify-content:space-between; padding:20px 20px 64px; }
+  .hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(to bottom, rgba(11,42,85,0), var(--navy)); pointer-events:none; }
+  .logo { background:#fff; border-radius:10px; padding:5px 10px; height:56px; align-self:flex-start; position:relative; z-index:1; }
+  .hero-t { position:relative; z-index:1; max-width:720px; width:100%; margin:0 auto; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+  .date { color:var(--yellow); font-weight:700; letter-spacing:.14em; font-size:14px; text-transform:uppercase; }
+  h1 { font-size:clamp(28px,5.2vw,46px); line-height:1.15; margin:8px 0 0; }
+  main { width:100%; max-width:720px; margin:-6px auto 0; padding:0 16px 36px; text-align:center; position:relative; z-index:2; }
+  .card { background:rgba(18,56,111,.92); border:1px solid rgba(255,255,255,.16); border-left:4px solid var(--yellow); border-radius:16px; padding:22px 24px; text-align:left; line-height:1.6; font-size:17px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
   .card p { margin:0 0 14px; } .card p:last-child { margin:0; }
   .sign { text-align:right; color:var(--yellow); font-weight:600; }
   .btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
-  .btn { display:inline-block; text-decoration:none; font-weight:700; font-size:17px; padding:14px 26px; border-radius:12px; min-width:230px; text-align:center; }
+  .btn { display:inline-block; text-decoration:none; font-weight:700; font-size:17px; padding:14px 26px; border-radius:12px; min-width:230px; text-align:center; transition:.15s; }
   .btn.primary { background:var(--yellow); color:var(--navy); }
-  .btn.ghost { border:2px solid var(--yellow); color:var(--yellow); }
-  .btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+  .btn.ghost { border:2px solid var(--yellow); color:var(--yellow); background:rgba(11,42,85,.6); }
+  .btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+  .credit { max-width:720px; margin:0 auto; padding:0 16px 28px; font-size:12px; opacity:.6; text-align:center; line-height:1.5; }
+  .credit a { color:#fff; }
+  @media (max-width:520px) { .hero { min-height:320px; padding-bottom:54px; } .card { padding:18px 18px; font-size:16px; } }
 </style>
 </head>
 <body>
-  <img class="logo" src="logo.png" alt="Укрзалізниця">
+  <header class="hero">
+    <img class="logo" src="logo.png" alt="Укрзалізниця">
+    <div class="hero-t">
+      <div class="date">30 листопада · Міжнародний день захисту інформації</div>
+      <h1>З Міжнародним днем захисту інформації!</h1>
+    </div>
+  </header>
   <main>
-    <div class="date">30 листопада</div>
-    <h1>З Міжнародним днем захисту інформації!</h1>
-
     <div class="card">
       <p><b>Шановні, колеги!</b></p>
       <p>Ви стоїте на варті там, де найкращий результат — це коли нічого не сталося. Ваша робота рідко буває помітною, але саме від неї залежать довіра людей, безперервність руху поїздів і спокій тисяч працівників та пасажирів.</p>
@@ -43,5 +51,6 @@
       <a class="btn ghost" href="history.html">📜 Історія свята</a>
     </div>
   </main>
+  <div class="credit">Фото: Vladimir Korolev, <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Rotem_HRCS2.JPG">Hyundai Rotem HRCS2</a> (CC BY-SA 3.0), Wikimedia Commons. Змінено: затемнення, графічні елементи.</div>
 </body>
 </html>
